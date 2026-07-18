@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>청년미래적금 계산기 — 만기 수령액·정부기여금 계산 (2026)</title>
+<meta name="description" content="2026년 6월 출시된 청년미래적금 만기 수령액 계산기. 월 납입액을 입력하면 정부기여금(일반형 6%·우대형 12%)과 비과세 이자를 합친 3년 뒤 실수령액을 바로 계산합니다.">
+<meta property="og:title" content="청년미래적금 계산기 — 만기 수령액 얼마나 받을까? (2026)">
+<meta property="og:description" content="월 납입액만 넣으면 정부기여금 + 비과세 이자까지 3초 만에 계산">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "청년미래적금 만기 수령액 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="/">계산<span>해줌</span></a>
+    <nav>
+      <a href="/youth-savings/">청년미래적금</a>
+      <a href="/parental-leave/">육아휴직 급여</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>청년미래적금 계산기</h1>
+  <p class="subtitle">2026년 6월 신규 출시 · 3년 만기 · 정부기여금 최대 12% · 비과세</p>
+
+  <div class="card">
+    <div class="field">
+      <label>월 납입액 <span class="hint">최대 50만원</span></label>
+      <input type="number" id="monthly" value="500000" min="10000" max="500000" step="10000" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label>가입 유형 <span class="hint">소득에 따라 결정</span></label>
+      <div class="seg" id="typeSeg">
+        <button type="button" data-rate="0.06" class="on">일반형 (기여금 6%)</button>
+        <button type="button" data-rate="0.12">우대형 (기여금 12%)</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>우대금리 <span class="hint">기본금리 연 5.0% 고정</span></label>
+      <label class="check"><input type="checkbox" id="bonusIncome"> 총급여 3,600만원 이하 (+0.5%p)</label>
+      <label class="check"><input type="checkbox" id="bonusEdu"> 청년 재무상담 이수 (+0.2%p)</label>
+    </div>
+
+    <button class="calc" id="calcBtn">만기 수령액 계산하기</button>
+  </div>
+
+  <div class="card result" id="result">
+    <div class="total">
+      <div class="label">3년 만기 예상 수령액</div>
+      <div class="amount" id="totalAmount">0원</div>
+    </div>
+    <div class="row"><span class="k">내가 낸 원금 (36개월)</span><span class="v" id="principal">0원</span></div>
+    <div class="row"><span class="k">정부기여금</span><span class="v green" id="gov">0원</span></div>
+    <div class="row"><span class="k">이자 (연 <span id="rateShow">5.0</span>%, 비과세)</span><span class="v green" id="interest">0원</span></div>
+    <div class="row"><span class="k">일반 적금(연 4%, 과세) 대비 이득</span><span class="v green" id="diff">0원</span></div>
+  </div>
+
+  <section class="article">
+    <h2>청년미래적금이란?</h2>
+    <p>청년미래적금은 2025년 12월 신규 가입이 종료된 청년도약계좌의 뒤를 잇는 청년 자산형성 상품으로, <strong>2026년 6월에 새로 출시</strong>됐습니다. 만기가 5년에서 <strong>3년</strong>으로 짧아져 부담이 줄었고, 매월 <strong>최대 50만원</strong>까지 자유롭게 납입할 수 있습니다.</p>
+
+    <h2>핵심 혜택 3가지</h2>
+    <ul>
+      <li><strong>정부기여금</strong> — 내가 납입한 금액의 일반형 6%, 우대형 12%를 정부가 얹어 줍니다.</li>
+      <li><strong>고정금리 연 5%</strong> — 3년 내내 고정이며, 조건에 따라 최대 연 5.7%까지 우대받을 수 있습니다.</li>
+      <li><strong>비과세</strong> — 일반 적금은 이자의 15.4%를 세금으로 떼지만, 청년미래적금은 이자소득세가 면제됩니다.</li>
+    </ul>
+
+    <h2>가입 조건 (2026년 기준)</h2>
+    <table>
+      <tr><th></th><th>일반형</th><th>우대형</th></tr>
+      <tr><td>나이</td><td colspan="2">만 19~34세 (병역 기간 제외 가능)</td></tr>
+      <tr><td>개인소득</td><td>연 7,500만원 이하</td><td>연 3,600만원 이하</td></tr>
+      <tr><td>가구소득</td><td>중위소득 200% 이하</td><td>중위소득 150% 이하</td></tr>
+      <tr><td>정부기여금</td><td>납입액의 6%</td><td>납입액의 12%</td></tr>
+    </table>
+    <p>소상공인은 일반형 연 매출 3억원 이하, 우대형 연 매출 1억원 이하 기준이 적용됩니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>Q. 신청 기간을 놓쳤는데 다시 가입할 수 있나요?</h3>
+    <p>첫 가입 신청은 2026년 6월 22일~7월 3일에 진행됐습니다. 청년도약계좌처럼 추가 가입 기간이 열릴 가능성이 있으니 서민금융진흥원 공지를 확인하세요.</p>
+    <h3>Q. 청년도약계좌에서 갈아탈 수 있나요?</h3>
+    <p>기존 청년도약계좌 가입자는 청년미래적금으로 갈아타기가 안내되고 있습니다. 자세한 조건은 가입 은행에서 확인할 수 있습니다.</p>
+    <h3>Q. 중도해지하면 어떻게 되나요?</h3>
+    <p>중도해지 시 정부기여금과 비과세 혜택 일부가 회수될 수 있습니다. 특별중도해지 사유(퇴직, 폐업 등)에 해당하면 혜택이 유지될 수 있습니다.</p>
+  </section>
+
+  <p class="notice">이 계산기는 공개된 상품 조건(기본금리 연 5%, 기여금 6%/12%, 비과세)을 바탕으로 한 참고용 추정치입니다. 실제 수령액은 가입 은행과 서민금융진흥원 기준에 따라 달라질 수 있습니다.</p>
+</div>
+
+<footer class="site">
+  © 2026 계산해줌 · <a href="/">전체 계산기 보기</a>
+</footer>
+
+<script>
+(function () {
+  var govRate = 0.06;
+
+  var seg = document.getElementById('typeSeg');
+  seg.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    seg.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    govRate = parseFloat(btn.dataset.rate);
+  });
+
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    var monthly = Math.min(Math.max(parseInt(document.getElementById('monthly').value || 0, 10), 0), 500000);
+    if (!monthly) return;
+
+    var rate = 0.05;
+    if (document.getElementById('bonusIncome').checked) rate += 0.005;
+    if (document.getElementById('bonusEdu').checked) rate += 0.002;
+
+    var months = 36;
+    var principal = monthly * months;
+    // 단리 적금 이자: 각 회차 납입금이 만기까지 남은 개월 수만큼 이자 발생
+    var interest = monthly * (rate / 12) * (months * (months + 1) / 2);
+    var gov = principal * govRate;
+    var total = principal + interest + gov;
+
+    // 비교: 일반 적금 연 4%, 이자소득세 15.4%, 기여금 없음
+    var normalInterest = monthly * (0.04 / 12) * (months * (months + 1) / 2) * (1 - 0.154);
+    var diff = total - (principal + normalInterest);
+
+    document.getElementById('totalAmount').textContent = won(total);
+    document.getElementById('principal').textContent = won(principal);
+    document.getElementById('gov').textContent = '+' + won(gov);
+    document.getElementById('interest').textContent = '+' + won(interest);
+    document.getElementById('rateShow').textContent = (rate * 100).toFixed(1);
+    document.getElementById('diff').textContent = '+' + won(diff);
+    document.getElementById('result').classList.add('show');
+  });
+})();
+</script>
+
+</body>
+</html>
